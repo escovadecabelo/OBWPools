@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Pool, WaterTest, ServiceVisit, Route } from './types/pool';
 import { isPortalPath } from './lib/leadGuard';
-import { fetchPools, fetchPoolTests, fetchPoolVisits, createPoolApi, updatePoolApi, fetchRoutes } from './lib/api';
+import { fetchPools, fetchPoolTests, fetchPoolVisits, createPoolApi, updatePoolApi, fetchRoutes, getInitialPoolsSync, getInitialRoutesSync } from './lib/api';
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
 import { WelcomeScreen } from './components/WelcomeScreen';
@@ -27,9 +27,9 @@ export function App() {
   const [viewMode, setViewMode] = useState<'landing' | 'app'>(() =>
     isPortalPath(window.location.pathname) ? 'app' : 'landing'
   );
-  const [pools, setPools] = useState<Pool[]>([]);
-  const [routes, setRoutes] = useState<Route[]>([]);
-  const [selectedPool, setSelectedPool] = useState<Pool | null>(null);
+  const [pools, setPools] = useState<Pool[]>(() => getInitialPoolsSync());
+  const [routes, setRoutes] = useState<Route[]>(() => getInitialRoutesSync());
+  const [selectedPool, setSelectedPool] = useState<Pool | null>(() => getInitialPoolsSync()[0] || null);
   const [editingPool, setEditingPool] = useState<Pool | null>(null);
   const [historyPool, setHistoryPool] = useState<Pool | null>(null);
   const [activeTab, setActiveTab] = useState<string>('home'); // Tela de Boas-Vindas com Logo Grande como padrão
@@ -39,24 +39,34 @@ export function App() {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState<boolean>(false);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
+    if (viewMode !== 'app') return;
+    let cancelled = false;
     async function loadData() {
-      setLoading(true);
-      const [poolsData, routesData] = await Promise.all([
-        fetchPools(),
-        fetchRoutes()
-      ]);
-      setPools(poolsData);
-      setRoutes(routesData);
-      if (poolsData.length > 0) {
-        setSelectedPool(poolsData[0]);
+      try {
+        const [poolsData, routesData] = await Promise.all([
+          fetchPools(),
+          fetchRoutes()
+        ]);
+        if (cancelled) return;
+        if (poolsData.length > 0) {
+          setPools(poolsData);
+          setSelectedPool(prev => prev || poolsData[0]);
+        }
+        if (routesData.length > 0) {
+          setRoutes(routesData);
+        }
+      } catch (err) {
+        console.error('[App] Erro ao sincronizar dados do portal:', err);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-      setLoading(false);
     }
     loadData();
-  }, []);
+    return () => { cancelled = true; };
+  }, [viewMode]);
 
   useEffect(() => {
     if (!selectedPool) return;
@@ -138,6 +148,10 @@ export function App() {
     handleUpdatePool(updated);
   };
 
+  if (viewMode === 'landing') {
+    return <LandingPage />;
+  }
+
   if (loading || !selectedPool) {
     return (
       <div style={{
@@ -160,10 +174,6 @@ export function App() {
         <h2 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Iniciando OBW Pools Route & Chemistry Engine...</h2>
       </div>
     );
-  }
-
-  if (viewMode === 'landing') {
-    return <LandingPage />;
   }
 
   return (

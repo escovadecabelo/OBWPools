@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Calculator, ArrowRight, Sparkles, MessageSquare } from 'lucide-react';
+import { CheckCircle2, Calculator, ArrowRight, MessageSquare } from 'lucide-react';
 
 interface PricingCalculatorProps {
   onOpenQuoteModal: (initialPlan?: string) => void;
@@ -11,26 +11,14 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
   const [frequency, setFrequency] = useState<'weekly' | 'biweekly'>('weekly');
   const [hasSpa, setHasSpa] = useState<boolean>(true);
 
-  // Dynamic pricing calculation logic
   const calculateEstimatedPrice = (): number => {
     let base = sanitizer === 'salt' ? 220 : 180;
-
-    // Volume adjustment
     if (gallons > 15000) {
       const extraGallons = gallons - 15000;
       base += Math.round((extraGallons / 5000) * 15);
     }
-
-    // Spa adjustment
-    if (hasSpa) {
-      base += 25;
-    }
-
-    // Frequency adjustment
-    if (frequency === 'biweekly') {
-      base = Math.round(base * 1.75);
-    }
-
+    if (hasSpa) base += 25;
+    if (frequency === 'biweekly') base = Math.round(base * 1.75);
     return base;
   };
 
@@ -41,49 +29,38 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
   };
 
   return (
-    <div style={{ width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+    <div style={{ width: '100%', maxWidth: 1120, margin: '0 auto' }}>
       {/* 3 Main Tiers */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-        gap: 'clamp(16px, 3vw, 24px)',
-        marginBottom: 40
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+        gap: 22,
+        marginBottom: 36
       }}>
         {/* Tier 1: Standard */}
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: 16,
-          padding: '30px 24px',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 15px rgba(0,0,0,0.03)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between'
-        }}>
+        <div className="obw-card" style={{ padding: '28px 24px', backgroundColor: 'var(--obw-bg)' }}>
           <div>
-            <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-              Essential Care
-            </div>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>Standard Weekly</h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5, marginBottom: 20 }}>
-              Ideal for standard residential chlorinated pools looking for consistent weekly care.
+            <div className="obw-kicker" style={{ color: 'var(--obw-ink-subtle)' }}>Essential Care</div>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: 8 }}>Standard Weekly</h3>
+            <p style={{ fontSize: '0.86rem', color: 'var(--obw-ink-muted)', lineHeight: 1.5, marginBottom: 20 }}>
+              Consistent weekly care for standard residential chlorinated pools.
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 20 }}>
-              <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a' }}>$180</span>
-              <span style={{ fontSize: '0.9rem', color: '#64748b' }}>/ month</span>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 22 }}>
+              <span style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--obw-navy)' }}>$180</span>
+              <span style={{ fontSize: '0.9rem', color: 'var(--obw-ink-subtle)' }}>/ month</span>
             </div>
 
-            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 26px', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                '1 Weekly Visit with Dedicated Technician',
-                'Vacuuming, Wall Brushing & Skimmer Emptying',
-                'Comprehensive Chemical Test (pH, Chlorine, TA)',
-                'Basic Chlorine & pH Adjuster Balancing',
-                'Before & After Photos on WhatsApp Every Visit'
-              ].map((item, idx) => (
-                <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: '#334155' }}>
-                  <CheckCircle2 size={16} color="#0284c7" style={{ flexShrink: 0 }} />
+                '1 Weekly Visit with Dedicated Tech',
+                'Vacuuming, Brushing & Skimming',
+                'Full Chemical Test (pH, Chlorine, TA)',
+                'Basic Chlorine & pH Balancing',
+                'Before & After Photo Report Every Stop'
+              ].map((item) => (
+                <li key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: 'var(--obw-ink)' }}>
+                  <CheckCircle2 size={16} color="var(--obw-accent)" style={{ flexShrink: 0 }} aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -91,87 +68,69 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
           </div>
 
           <button
+            type="button"
             onClick={() => onOpenQuoteModal('Standard Weekly ($180/mo)')}
-            style={{
-              width: '100%',
-              padding: '12px',
-              borderRadius: 8,
-              border: '1px solid #0284c7',
-              backgroundColor: '#f0f9ff',
-              color: '#0284c7',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6
-            }}
+            className="obw-btn-secondary"
+            style={{ width: '100%' }}
           >
             <span>Choose Standard</span>
-            <ArrowRight size={15} />
+            <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>
 
         {/* Tier 2: Salt Chem Plus (FEATURED) */}
         <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: 16,
-          padding: '30px 24px',
-          border: '2px solid #0284c7',
-          boxShadow: '0 10px 30px rgba(2, 132, 199, 0.12)',
+          backgroundColor: 'var(--obw-surface)',
+          borderRadius: 12,
+          padding: '28px 24px',
+          border: '2px solid var(--obw-accent)',
+          boxShadow: '0 16px 36px rgba(2, 117, 184, 0.12)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           position: 'relative'
         }}>
-          {/* Badge */}
           <div style={{
             position: 'absolute',
             top: -12,
             left: '50%',
             transform: 'translateX(-50%)',
-            backgroundColor: '#0284c7',
+            backgroundColor: 'var(--obw-accent)',
             color: '#ffffff',
-            padding: '3px 14px',
-            borderRadius: 20,
-            fontSize: '0.72rem',
+            padding: '4px 14px',
+            borderRadius: 999,
+            fontSize: '0.7rem',
             fontWeight: 800,
-            letterSpacing: '0.04em',
+            letterSpacing: '0.06em',
             textTransform: 'uppercase',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 4
+            whiteSpace: 'nowrap'
           }}>
-            <Sparkles size={11} />
-            <span>MOST POPULAR</span>
+            Most Popular in DFW
           </div>
 
           <div>
-            <div style={{ fontSize: '0.78rem', color: '#0284c7', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-              Total Protection & Salt
-            </div>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>Salt Chem Plus</h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5, marginBottom: 20 }}>
-              Perfect for saltwater pools (SWG) and luxury finishes requiring gentle, silky water.
+            <div className="obw-kicker">All-Inclusive Protection</div>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: 8 }}>Salt Chem Plus</h3>
+            <p style={{ fontSize: '0.86rem', color: 'var(--obw-ink-muted)', lineHeight: 1.5, marginBottom: 20 }}>
+              Built for saltwater pools (SWG) and plaster finishes requiring silky, scale-free water.
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 20 }}>
-              <span style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0284c7' }}>$220</span>
-              <span style={{ fontSize: '0.9rem', color: '#64748b' }}>/ month</span>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 22 }}>
+              <span style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--obw-accent)' }}>$220</span>
+              <span style={{ fontSize: '0.9rem', color: 'var(--obw-ink-subtle)' }}>/ month</span>
             </div>
 
-            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 26px', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                'Everything in the Standard Weekly Plan',
-                'All Chemicals Included (Salt, Acid, Bicarb, Stabilizer)',
-                'Weekly LSI Saturation Index Audit (No Corrosion)',
+                'Everything in Standard Weekly',
+                'All Chemicals Included (Salt, Acid, Bicarb, CYA)',
+                'Weekly LSI Saturation Audit (Zero Scaling)',
                 'Salt Cell Inspection & Filter Backwashing',
-                'Texas Weather Alerts (Freeze & Heatwave Protocols)',
-                'Before, After & Equipment Pressure Photo Reports'
-              ].map((item, idx) => (
-                <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: '#0f172a', fontWeight: 500 }}>
-                  <CheckCircle2 size={16} color="#0284c7" style={{ flexShrink: 0 }} />
+                'Texas Heatwave & Freeze Watch Protocols',
+                'Before, After & Filter PSI Photo Report'
+              ].map((item) => (
+                <li key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: 'var(--obw-navy)', fontWeight: 600 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -179,64 +138,40 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
           </div>
 
           <button
+            type="button"
             onClick={() => onOpenQuoteModal('Salt Chem Plus ($220/mo)')}
-            style={{
-              width: '100%',
-              padding: '13px',
-              borderRadius: 8,
-              border: 'none',
-              backgroundColor: '#0284c7',
-              color: '#ffffff',
-              fontWeight: 800,
-              fontSize: '0.95rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6,
-              boxShadow: '0 2px 10px rgba(2, 132, 199, 0.3)'
-            }}
+            className="obw-btn-primary"
+            style={{ width: '100%', padding: '13px' }}
           >
-            <span>Sign Up for Salt Chem Plus</span>
-            <ArrowRight size={16} />
+            <span>Select Salt Chem Plus</span>
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
 
         {/* Tier 3: Commercial & HOA */}
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: 16,
-          padding: '30px 24px',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 15px rgba(0,0,0,0.03)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between'
-        }}>
+        <div className="obw-card" style={{ padding: '28px 24px', backgroundColor: 'var(--obw-bg)' }}>
           <div>
-            <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-              HOA & Commercial
-            </div>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>Commercial & HOA</h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5, marginBottom: 20 }}>
-              Tailored service for high-bather community pools and commercial properties.
+            <div className="obw-kicker" style={{ color: 'var(--obw-ink-subtle)' }}>HOA &amp; Commercial</div>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: 8 }}>Commercial &amp; HOA</h3>
+            <p style={{ fontSize: '0.86rem', color: 'var(--obw-ink-muted)', lineHeight: 1.5, marginBottom: 20 }}>
+              High-bather community pools and clubhouses with compliance documentation.
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 20 }}>
-              <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a' }}>$450</span>
-              <span style={{ fontSize: '0.9rem', color: '#64748b' }}>/ month</span>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 22 }}>
+              <span style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--obw-navy)' }}>$450</span>
+              <span style={{ fontSize: '0.9rem', color: 'var(--obw-ink-subtle)' }}>/ month</span>
             </div>
 
-            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 26px', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                '2 Visits per Week (Mondays & Fridays)',
-                'Formal Compliance Reports for HOA Boards',
-                'High-Volume Commercial Chemicals Included',
-                'Continuous Dual-Filter & Pump Diagnostics',
-                'Priority 24/7 Emergency Support'
-              ].map((item, idx) => (
-                <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: '#334155' }}>
-                  <CheckCircle2 size={16} color="#0284c7" style={{ flexShrink: 0 }} />
+                '2 Visits per Week (Mon & Fri)',
+                'Formal Compliance Logs for HOA Boards',
+                'Commercial-Grade Chemicals Included',
+                'Dual-Filter & Pump Diagnostics',
+                'Priority Emergency Dispatch'
+              ].map((item) => (
+                <li key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: 'var(--obw-ink)' }}>
+                  <CheckCircle2 size={16} color="var(--obw-accent)" style={{ flexShrink: 0 }} aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -244,201 +179,171 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
           </div>
 
           <button
+            type="button"
             onClick={() => onOpenQuoteModal('Commercial & HOA ($450/mo)')}
-            style={{
-              width: '100%',
-              padding: '12px',
-              borderRadius: 8,
-              border: '1px solid #cbd5e1',
-              backgroundColor: '#f8fafc',
-              color: '#334155',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6
-            }}
+            className="obw-btn-secondary"
+            style={{ width: '100%' }}
           >
             <span>Inquire Commercial</span>
-            <ArrowRight size={15} />
+            <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Interactive Custom Estimator Calculator Box */}
+      {/* Interactive Pool Cost Estimator */}
       <div style={{
-        backgroundColor: '#f8fafc',
-        borderRadius: 16,
-        padding: '30px',
-        border: '1px solid #e2e8f0'
+        backgroundColor: 'var(--obw-bg)',
+        borderRadius: 12,
+        padding: 'clamp(20px, 3vw, 28px)',
+        border: '1px solid var(--obw-border)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22 }}>
           <div style={{
             width: 38,
             height: 38,
             borderRadius: 8,
-            backgroundColor: '#e0f2fe',
-            color: '#0284c7',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
+            backgroundColor: 'var(--obw-accent-tint)',
+            color: 'var(--obw-accent)',
+            display: 'grid',
+            placeItems: 'center',
+            flexShrink: 0
           }}>
-            <Calculator size={20} />
+            <Calculator size={19} aria-hidden="true" />
           </div>
           <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Custom Pool Cost Estimator
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0 }}>
+              Custom Monthly Rate Estimator
             </h3>
-            <p style={{ fontSize: '0.82rem', color: '#64748b', margin: 0 }}>
-              Select your pool size and sanitizer type to view an instant monthly estimate.
+            <p style={{ fontSize: '0.84rem', color: 'var(--obw-ink-muted)', margin: 0 }}>
+              Adjust your pool volume and sanitizer system for an instant monthly estimate.
             </p>
           </div>
         </div>
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
           gap: 24,
           alignItems: 'center'
         }}>
-          {/* Options */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: 6 }}>
-                Sanitizer System
-              </label>
-              <div style={{ display: 'flex', gap: 10 }}>
+              <span className="obw-field-label">Sanitizer System</span>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <button
                   type="button"
                   onClick={() => setSanitizer('salt')}
                   style={{
-                    flex: 1,
-                    padding: '8px',
-                    borderRadius: 6,
-                    border: sanitizer === 'salt' ? '2px solid #0284c7' : '1px solid #cbd5e1',
-                    backgroundColor: sanitizer === 'salt' ? '#f0f9ff' : '#ffffff',
-                    color: sanitizer === 'salt' ? '#0284c7' : '#64748b',
+                    padding: '10px',
+                    borderRadius: 8,
+                    border: sanitizer === 'salt' ? '2px solid var(--obw-accent)' : '1px solid var(--obw-border-strong)',
+                    backgroundColor: sanitizer === 'salt' ? 'var(--obw-accent-tint)' : '#ffffff',
+                    color: sanitizer === 'salt' ? 'var(--obw-accent)' : 'var(--obw-ink-muted)',
                     fontWeight: 700,
-                    fontSize: '0.82rem',
+                    fontSize: '0.84rem',
                     cursor: 'pointer'
                   }}
                 >
-                  🧂 Saltwater (SWG)
+                  Saltwater (SWG)
                 </button>
                 <button
                   type="button"
                   onClick={() => setSanitizer('traditional')}
                   style={{
-                    flex: 1,
-                    padding: '8px',
-                    borderRadius: 6,
-                    border: sanitizer === 'traditional' ? '2px solid #0284c7' : '1px solid #cbd5e1',
-                    backgroundColor: sanitizer === 'traditional' ? '#f0f9ff' : '#ffffff',
-                    color: sanitizer === 'traditional' ? '#0284c7' : '#64748b',
+                    padding: '10px',
+                    borderRadius: 8,
+                    border: sanitizer === 'traditional' ? '2px solid var(--obw-accent)' : '1px solid var(--obw-border-strong)',
+                    backgroundColor: sanitizer === 'traditional' ? 'var(--obw-accent-tint)' : '#ffffff',
+                    color: sanitizer === 'traditional' ? 'var(--obw-accent)' : 'var(--obw-ink-muted)',
                     fontWeight: 700,
-                    fontSize: '0.82rem',
+                    fontSize: '0.84rem',
                     cursor: 'pointer'
                   }}
                 >
-                  💧 Traditional Chlorine
+                  Traditional Chlorine
                 </button>
               </div>
             </div>
 
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>Estimated Volume</label>
-                <span style={{ fontSize: '0.85rem', color: '#0284c7', fontWeight: 800 }}>{gallons.toLocaleString()} gallons (~{Math.round(gallons * 3.785).toLocaleString()} L)</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                <label htmlFor="pool-volume-slider" className="obw-field-label" style={{ margin: 0 }}>
+                  Estimated Pool Volume
+                </label>
+                <span style={{ fontSize: '0.85rem', color: 'var(--obw-accent)', fontWeight: 800 }}>
+                  {gallons.toLocaleString()} gal
+                </span>
               </div>
               <input
+                id="pool-volume-slider"
                 type="range"
                 min="8000"
                 max="45000"
                 step="1000"
                 value={gallons}
                 onChange={(e) => setGallons(Number(e.target.value))}
-                style={{ width: '100%', accentColor: '#0284c7', cursor: 'pointer' }}
+                style={{ width: '100%', accentColor: 'var(--obw-accent)', cursor: 'pointer' }}
               />
             </div>
 
-            <div style={{ display: 'flex', gap: 16 }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', color: '#334155', cursor: 'pointer' }}>
+            <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.84rem', color: 'var(--obw-navy)', fontWeight: 600, cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={hasSpa}
                   onChange={(e) => setHasSpa(e.target.checked)}
-                  style={{ accentColor: '#0284c7' }}
+                  style={{ accentColor: 'var(--obw-accent)' }}
                 />
                 <span>Includes Spa / Hot Tub</span>
               </label>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', color: '#334155', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.84rem', color: 'var(--obw-navy)', fontWeight: 600, cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={frequency === 'biweekly'}
                   onChange={(e) => setFrequency(e.target.checked ? 'biweekly' : 'weekly')}
-                  style={{ accentColor: '#0284c7' }}
+                  style={{ accentColor: 'var(--obw-accent)' }}
                 />
                 <span>2x per week service</span>
               </label>
             </div>
           </div>
 
-          {/* Output Box */}
           <div style={{
-            backgroundColor: '#ffffff',
-            border: '1px solid #cbd5e1',
-            borderRadius: 12,
-            padding: '24px',
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border-strong)',
+            borderRadius: 10,
+            padding: 24,
             textAlign: 'center'
           }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748b', marginBottom: 4 }}>
-              Estimated Monthly Cost
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--obw-ink-subtle)', marginBottom: 4 }}>
+              Estimated Monthly Rate
             </div>
-            <div style={{ fontSize: '2.6rem', fontWeight: 900, color: '#0f172a', marginBottom: 4 }}>
-              ${estimatedPrice} <span style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: 500 }}>/mo</span>
+            <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 4 }}>
+              ${estimatedPrice}{' '}
+              <span style={{ fontSize: '0.92rem', color: 'var(--obw-ink-subtle)', fontWeight: 500 }}>/mo</span>
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#16a34a', fontWeight: 600, marginBottom: 16 }}>
-              ✓ No contract lock-in • Cancel anytime
+            <div style={{ fontSize: '0.78rem', color: 'var(--obw-emerald)', fontWeight: 700, marginBottom: 16 }}>
+              No contracts · Cancel anytime
             </div>
 
             <div style={{ display: 'flex', gap: 8 }}>
               <button
+                type="button"
+                className="obw-btn-primary"
+                style={{ flex: 1 }}
                 onClick={() => onOpenQuoteModal(`Calculated Estimate: $${estimatedPrice}/mo (${gallons.toLocaleString()} gal)`)}
-                style={{
-                  flex: 1,
-                  padding: '10px',
-                  borderRadius: 6,
-                  border: 'none',
-                  backgroundColor: '#0284c7',
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer'
-                }}
               >
-                Request Inspection
+                Lock In This Rate
               </button>
 
               <button
+                type="button"
+                className="obw-btn-secondary"
                 onClick={() => handleWhatsAppBooking('Custom Plan', estimatedPrice)}
-                style={{
-                  padding: '10px 14px',
-                  borderRadius: 6,
-                  border: '1px solid #86efac',
-                  backgroundColor: '#f0fdf4',
-                  color: '#16a34a',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 4
-                }}
+                style={{ color: '#16a34a', borderColor: '#bbf7d0', backgroundColor: '#f0fdf4' }}
               >
-                <MessageSquare size={14} />
+                <MessageSquare size={15} aria-hidden="true" />
                 <span>WhatsApp</span>
               </button>
             </div>

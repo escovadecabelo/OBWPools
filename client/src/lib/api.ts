@@ -14,11 +14,23 @@ export function getApiBaseUrl(): string {
 
 const API_BASE = getApiBaseUrl();
 
+function isRemoteStaticHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (Capacitor.isNativePlatform()) return false;
+  if (localStorage.getItem('wandpool_api_url')) return false;
+  const host = window.location.hostname;
+  return host !== 'localhost' && host !== '127.0.0.1';
+}
+
 /**
  * Fast fetch com timeout curto (500ms) e envio automático do header de Autorização JWT.
  * Se o Python demorar ou estiver offline, cancela a requisição e continua no modo local.
  */
 async function fastFetch(url: string, options: RequestInit = {}, timeoutMs = 500): Promise<Response> {
+  if (isRemoteStaticHost()) {
+    throw new Error('Static deployment mode: using local CRM store');
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   
@@ -89,23 +101,26 @@ let memTests: Record<string, WaterTest[]> = {};
    ========================================================================== */
 
 export async function fetchTechnicians(): Promise<Technician[]> {
-  if (memTechnicians) return memTechnicians;
+  if (memTechnicians && memTechnicians.length > 0) return memTechnicians;
 
   const cached = localStorage.getItem('wandpool_technicians');
   if (cached) {
     try {
-      memTechnicians = JSON.parse(cached);
-      // Revalida em background sem travar UI
-      fastFetch(`${API_BASE}/technicians`)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && Array.isArray(data)) {
-            memTechnicians = data;
-            localStorage.setItem('wandpool_technicians', JSON.stringify(data));
-          }
-        })
-        .catch(() => {});
-      return memTechnicians!;
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        memTechnicians = parsed;
+        // Revalida em background sem travar UI
+        fastFetch(`${API_BASE}/technicians`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && Array.isArray(data) && data.length > 0) {
+              memTechnicians = data;
+              localStorage.setItem('wandpool_technicians', JSON.stringify(data));
+            }
+          })
+          .catch(() => {});
+        return memTechnicians!;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -115,9 +130,11 @@ export async function fetchTechnicians(): Promise<Technician[]> {
     const res = await fastFetch(`${API_BASE}/technicians`);
     if (res.ok) {
       const data = await res.json();
-      memTechnicians = data;
-      localStorage.setItem('wandpool_technicians', JSON.stringify(data));
-      return data;
+      if (Array.isArray(data) && data.length > 0) {
+        memTechnicians = data;
+        localStorage.setItem('wandpool_technicians', JSON.stringify(data));
+        return data;
+      }
     }
   } catch (err) {
     // Modo offline instantâneo
@@ -233,22 +250,25 @@ export async function deleteTechnicianApi(techId: string): Promise<any> {
    ========================================================================== */
 
 export async function fetchRoutes(): Promise<Route[]> {
-  if (memRoutes) return memRoutes;
+  if (memRoutes && memRoutes.length > 0) return memRoutes;
 
   const cached = localStorage.getItem('wandpool_routes');
   if (cached) {
     try {
-      memRoutes = JSON.parse(cached);
-      fastFetch(`${API_BASE}/routes`)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && Array.isArray(data)) {
-            memRoutes = data;
-            localStorage.setItem('wandpool_routes', JSON.stringify(data));
-          }
-        })
-        .catch(() => {});
-      return memRoutes!;
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        memRoutes = parsed;
+        fastFetch(`${API_BASE}/routes`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && Array.isArray(data) && data.length > 0) {
+              memRoutes = data;
+              localStorage.setItem('wandpool_routes', JSON.stringify(data));
+            }
+          })
+          .catch(() => {});
+        return memRoutes!;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -258,9 +278,11 @@ export async function fetchRoutes(): Promise<Route[]> {
     const res = await fastFetch(`${API_BASE}/routes`);
     if (res.ok) {
       const data = await res.json();
-      memRoutes = data;
-      localStorage.setItem('wandpool_routes', JSON.stringify(data));
-      return data;
+      if (Array.isArray(data) && data.length > 0) {
+        memRoutes = data;
+        localStorage.setItem('wandpool_routes', JSON.stringify(data));
+        return data;
+      }
     }
   } catch (err) {}
 
@@ -533,22 +555,25 @@ export async function dispatchStopReportToCustomer(stopId: string, payload: any)
    ========================================================================== */
 
 export async function fetchPools(): Promise<Pool[]> {
-  if (memPools) return memPools;
+  if (memPools && memPools.length > 0) return memPools;
 
   const cached = localStorage.getItem('wandpool_pools');
   if (cached) {
     try {
-      memPools = JSON.parse(cached);
-      fastFetch(`${API_BASE}/pools`)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && Array.isArray(data)) {
-            memPools = data;
-            localStorage.setItem('wandpool_pools', JSON.stringify(data));
-          }
-        })
-        .catch(() => {});
-      return memPools!;
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        memPools = parsed;
+        fastFetch(`${API_BASE}/pools`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && Array.isArray(data) && data.length > 0) {
+              memPools = data;
+              localStorage.setItem('wandpool_pools', JSON.stringify(data));
+            }
+          })
+          .catch(() => {});
+        return memPools!;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -558,9 +583,11 @@ export async function fetchPools(): Promise<Pool[]> {
     const res = await fastFetch(`${API_BASE}/pools`);
     if (res.ok) {
       const data = await res.json();
-      memPools = data;
-      localStorage.setItem('wandpool_pools', JSON.stringify(data));
-      return data;
+      if (Array.isArray(data) && data.length > 0) {
+        memPools = data;
+        localStorage.setItem('wandpool_pools', JSON.stringify(data));
+        return data;
+      }
     }
   } catch (err) {}
 
@@ -696,6 +723,44 @@ export async function recordServiceVisit(poolId: string, visit: ServiceVisit): P
 
 export async function sendHermesChatMessage(_content: string, _poolId?: string): Promise<string> {
   return 'WandPool Assistente';
+}
+
+export function getInitialPoolsSync(): Pool[] {
+  if (memPools && memPools.length > 0) return memPools;
+  try {
+    const cached = localStorage.getItem('wandpool_pools');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        memPools = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  const initial = getFallbackPools();
+  memPools = initial;
+  return initial;
+}
+
+export function getInitialRoutesSync(): Route[] {
+  if (memRoutes && memRoutes.length > 0) return memRoutes;
+  try {
+    const cached = localStorage.getItem('wandpool_routes');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        memRoutes = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  const initial = getFallbackRoutes();
+  memRoutes = initial;
+  return initial;
 }
 
 function getFallbackPools(): Pool[] {

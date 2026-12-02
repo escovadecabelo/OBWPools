@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
-import { Sparkles, MoveHorizontal, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { MoveHorizontal, CheckCircle2 } from 'lucide-react';
 
 interface TransformationCase {
   id: string;
@@ -9,49 +9,49 @@ interface TransformationCase {
   solution: string;
   beforeImg: string;
   afterImg: string;
-  lsiBefore: string;
-  lsiAfter: string;
+  beforeFilter: string;
+  resultBadge: string;
 }
 
 const CASES: TransformationCase[] = [
   {
     id: 'case-1',
-    title: 'Green Algae Pool Recovery',
+    title: 'Green Algae Recovery',
     location: 'Frisco, TX',
-    problem: 'Dark green, cloudy water due to zero free chlorine and heavy algae bloom.',
-    solution: 'Heavy oxidizer shock treatment, pH balancing, and vacuuming directly to waste.',
-    beforeImg: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=1200&auto=format&fit=crop&q=80',
-    afterImg: 'https://images.unsplash.com/photo-1562778612-e1e0cda9915c?w=1200&auto=format&fit=crop&q=80',
-    lsiBefore: 'Aggressive & Imbalanced',
-    lsiAfter: 'Crystal Clear & Swim-Safe'
+    problem: 'Zero free chlorine and heavy algae bloom after a 2-week vacation.',
+    solution: 'Oxidizer shock, wall brushing, filter clean, and LSI rebalance in 48 hours.',
+    beforeImg: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=1200&auto=format&fit=crop&q=80',
+    afterImg: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=1200&auto=format&fit=crop&q=80',
+    beforeFilter: 'hue-rotate(68deg) saturate(1.4) brightness(0.65) contrast(0.85) blur(1px)',
+    resultBadge: 'pH 7.4 · FC 3.5 ppm · Swim-Safe in 48 hrs'
   },
   {
     id: 'case-2',
-    title: 'Saltwater Pool Cloudiness Turnaround',
+    title: 'Saltwater Cloudiness Fix',
     location: 'Southlake, TX',
-    problem: 'Salt cell shutting off and cloudy water caused by calcium scaling and high pH.',
-    solution: 'Salt cell acid descaling, filter backwashing, and alkalinity buffering.',
-    beforeImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&auto=format&fit=crop&q=80',
-    afterImg: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200&auto=format&fit=crop&q=80',
-    lsiBefore: 'Heavy Scaling Water',
-    lsiAfter: 'Perfect Mineral Equilibrium'
+    problem: 'Salt cell shutting off and hazy water from calcium scaling and high pH.',
+    solution: 'Salt cell acid descale, cartridge rinse, and alkalinity buffering.',
+    beforeImg: 'https://images.unsplash.com/photo-1562778612-e1e0cda9915c?w=1200&auto=format&fit=crop&q=80',
+    afterImg: 'https://images.unsplash.com/photo-1562778612-e1e0cda9915c?w=1200&auto=format&fit=crop&q=80',
+    beforeFilter: 'saturate(0.45) brightness(0.88) contrast(0.78) blur(2px)',
+    resultBadge: 'LSI +0.02 · Salt Cell Output Restored'
   },
   {
     id: 'case-3',
-    title: 'Post-Storm Community Pool Recovery',
+    title: 'Post-Storm HOA Cleanup',
     location: 'Plano, TX',
-    problem: 'Heavy organic debris and dirt runoff brought by severe Texas winds.',
-    solution: 'Immediate deep physical netting, enzymatic clarification, and shock disinfection.',
-    beforeImg: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&auto=format&fit=crop&q=80',
-    afterImg: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=1200&auto=format&fit=crop&q=80',
-    lsiBefore: 'Contaminated Water',
-    lsiAfter: 'HOA Pool Cleared for Swimming'
+    problem: 'Heavy oak pollen, dirt runoff, and leaves after severe North Texas storms.',
+    solution: 'Deep netting, vacuum to waste, enzymatic clarifier, and filter backwash.',
+    beforeImg: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200&auto=format&fit=crop&q=80',
+    afterImg: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200&auto=format&fit=crop&q=80',
+    beforeFilter: 'sepia(0.45) brightness(0.7) contrast(0.9) blur(1px)',
+    resultBadge: 'HOA Pool Cleared Same Week'
   }
 ];
 
 export const BeforeAfterSlider: React.FC = () => {
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
-  const [sliderPosition, setSliderPosition] = useState(50); // percentage 0 - 100
+  const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -62,110 +62,88 @@ export const BeforeAfterSlider: React.FC = () => {
     const rect = containerRef.current.getBoundingClientRect();
     const x = clientX - rect.left;
     let percentage = (x / rect.width) * 100;
-    if (percentage < 3) percentage = 3;
-    if (percentage > 97) percentage = 97;
+    if (percentage < 4) percentage = 4;
+    if (percentage > 96) percentage = 96;
     setSliderPosition(percentage);
   }, []);
 
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseUp = () => setIsDragging(false);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setIsDragging(true);
-    if (e.touches.length > 0) {
-      handleMove(e.touches[0].clientX);
-    }
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (e.touches.length > 0) {
-      handleMove(e.touches[0].clientX);
-    }
-  };
-
-  const handleTouchEnd = () => setIsDragging(false);
-
-  const handleClickContainer = (e: React.MouseEvent) => {
-    handleMove(e.clientX);
-  };
-
   return (
-    <div style={{ width: '100%', maxWidth: 1000, margin: '0 auto' }}>
-      {/* Case Selector Tabs with Horizontal Touch Scroll */}
+    <div style={{ width: '100%', maxWidth: 980, margin: '0 auto' }}>
+      {/* Case Selector Tabs */}
       <div style={{
         display: 'flex',
         gap: 8,
         marginBottom: 16,
-        justifyContent: 'flex-start',
         overflowX: 'auto',
-        padding: '4px 2px 10px',
+        padding: '2px 0 8px',
         WebkitOverflowScrolling: 'touch',
         scrollbarWidth: 'none'
       }}>
-        {CASES.map((item, idx) => (
-          <button
-            key={item.id}
-            onClick={() => {
-              setActiveCaseIndex(idx);
-              setSliderPosition(50);
-            }}
-            style={{
-              padding: '8px 16px',
-              borderRadius: 20,
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-              border: activeCaseIndex === idx ? '2px solid #0284c7' : '1px solid #cbd5e1',
-              backgroundColor: activeCaseIndex === idx ? '#0284c7' : '#ffffff',
-              color: activeCaseIndex === idx ? '#ffffff' : '#475569',
-              boxShadow: activeCaseIndex === idx ? '0 4px 12px rgba(2, 132, 199, 0.25)' : 'none',
-              transition: 'all 0.15s ease'
-            }}
-          >
-            {item.title} ({item.location})
-          </button>
-        ))}
+        {CASES.map((item, idx) => {
+          const active = activeCaseIndex === idx;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setActiveCaseIndex(idx);
+                setSliderPosition(50);
+              }}
+              style={{
+                padding: '9px 16px',
+                borderRadius: 8,
+                fontSize: '0.84rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                border: active ? '1px solid var(--obw-navy)' : '1px solid var(--obw-border)',
+                backgroundColor: active ? 'var(--obw-navy)' : 'var(--obw-surface)',
+                color: active ? '#ffffff' : 'var(--obw-ink-muted)',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              {item.title} · {item.location}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Main Interactive Slider Box */}
+      {/* Interactive Comparison Frame */}
       <div
         ref={containerRef}
-        onClick={handleClickContainer}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
+        onClick={(e) => handleMove(e.clientX)}
+        onMouseMove={(e) => { if (isDragging) handleMove(e.clientX); }}
+        onMouseUp={() => setIsDragging(false)}
+        onMouseLeave={() => setIsDragging(false)}
+        onTouchStart={(e) => {
+          setIsDragging(true);
+          if (e.touches.length > 0) handleMove(e.touches[0].clientX);
+        }}
+        onTouchMove={(e) => {
+          if (e.touches.length > 0) handleMove(e.touches[0].clientX);
+        }}
+        onTouchEnd={() => setIsDragging(false)}
         style={{
           position: 'relative',
           width: '100%',
-          height: 'clamp(280px, 48vw, 460px)',
-          borderRadius: 16,
+          height: 'clamp(280px, 46vw, 440px)',
+          borderRadius: 12,
           overflow: 'hidden',
           cursor: isDragging ? 'ew-resize' : 'pointer',
           userSelect: 'none',
           WebkitUserSelect: 'none',
-          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.15)',
-          border: '1px solid #cbd5e1',
-          touchAction: 'pan-y' // Allows natural vertical page scrolling while enabling horizontal sliding
+          border: '1px solid var(--obw-border)',
+          touchAction: 'pan-y'
         }}
       >
-        {/* AFTER Image (Background full width) */}
+        {/* AFTER */}
         <img
           src={activeCase.afterImg}
-          alt="After - Crystal Clean Pool"
+          alt={`${activeCase.title} after OBW Pools service`}
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
+            inset: 0,
             width: '100%',
             height: '100%',
             objectFit: 'cover',
@@ -173,100 +151,84 @@ export const BeforeAfterSlider: React.FC = () => {
           }}
         />
 
-        {/* AFTER Badge (Top Right) */}
         <div style={{
           position: 'absolute',
-          top: 12,
-          right: 12,
-          backgroundColor: 'rgba(15, 23, 42, 0.88)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
+          top: 14,
+          right: 14,
+          backgroundColor: 'rgba(11, 29, 51, 0.88)',
           padding: '5px 12px',
-          borderRadius: 20,
+          borderRadius: 6,
           color: '#34d399',
-          fontSize: '0.75rem',
+          fontSize: '0.74rem',
           fontWeight: 800,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 5,
+          letterSpacing: '0.04em',
           zIndex: 5
         }}>
-          <Sparkles size={13} />
-          <span>AFTER (OBW Pools)</span>
+          AFTER
         </div>
 
-        {/* BEFORE Image (Clipped overlay) */}
+        {/* BEFORE */}
         <div style={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
+          inset: 0,
           clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)`,
           overflow: 'hidden',
           pointerEvents: 'none'
         }}>
           <img
             src={activeCase.beforeImg}
-            alt="Before - Murky Pool"
+            alt={`${activeCase.title} before service`}
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover'
+              objectFit: 'cover',
+              filter: activeCase.beforeFilter
             }}
           />
-
-          {/* BEFORE Badge (Top Left) */}
           <div style={{
             position: 'absolute',
-            top: 12,
-            left: 12,
-            backgroundColor: 'rgba(15, 23, 42, 0.88)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
+            top: 14,
+            left: 14,
+            backgroundColor: 'rgba(11, 29, 51, 0.88)',
             padding: '5px 12px',
-            borderRadius: 20,
-            color: '#f87171',
-            fontSize: '0.75rem',
+            borderRadius: 6,
+            color: '#fca5a5',
+            fontSize: '0.74rem',
             fontWeight: 800,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 5,
+            letterSpacing: '0.04em',
             zIndex: 5
           }}>
-            <AlertTriangle size={13} />
-            <span>BEFORE</span>
+            BEFORE
           </div>
         </div>
 
-        {/* Slider Divider Line */}
+        {/* Divider & Handle */}
         <div style={{
           position: 'absolute',
           top: 0,
           bottom: 0,
           left: `${sliderPosition}%`,
-          width: 3,
+          width: 2,
           backgroundColor: '#ffffff',
-          boxShadow: '0 0 12px rgba(0,0,0,0.6)',
+          boxShadow: '0 0 10px rgba(0,0,0,0.45)',
           transform: 'translateX(-50%)',
           zIndex: 10,
           pointerEvents: 'none'
         }}>
-          {/* Draggable Handle Button */}
           <div
-            onMouseDown={handleMouseDown}
-            onTouchStart={handleMouseDown}
+            onMouseDown={() => setIsDragging(true)}
+            onTouchStart={() => setIsDragging(true)}
             style={{
               position: 'absolute',
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              width: 44,
-              height: 44,
+              width: 42,
+              height: 42,
               borderRadius: '50%',
-              backgroundColor: '#0284c7',
-              border: '3px solid #ffffff',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.4), 0 0 10px rgba(2, 132, 199, 0.5)',
+              backgroundColor: 'var(--obw-navy)',
+              border: '2px solid #ffffff',
+              boxShadow: '0 4px 14px rgba(0,0,0,0.35)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -275,40 +237,39 @@ export const BeforeAfterSlider: React.FC = () => {
               pointerEvents: 'auto'
             }}
           >
-            <MoveHorizontal size={20} />
+            <MoveHorizontal size={18} aria-hidden="true" />
           </div>
         </div>
       </div>
 
-      {/* Case Details Summary Card */}
+      {/* Case Details */}
       <div style={{
         marginTop: 14,
-        backgroundColor: '#ffffff',
-        borderRadius: 14,
-        padding: '16px 18px',
-        border: '1px solid #e2e8f0',
+        backgroundColor: 'var(--obw-surface)',
+        borderRadius: 10,
+        padding: '18px 20px',
+        border: '1px solid var(--obw-border)',
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-        gap: 14,
-        alignItems: 'center',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.03)'
+        gap: 16,
+        alignItems: 'center'
       }}>
         <div>
-          <div style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a' }}>
-            {activeCase.title}
+          <div style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 4 }}>
+            {activeCase.title} · {activeCase.location}
           </div>
-          <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: 2 }}>
-            <strong style={{ color: '#dc2626' }}>Problema Inicial:</strong> {activeCase.problem}
+          <div style={{ fontSize: '0.85rem', color: 'var(--obw-ink-muted)' }}>
+            <strong style={{ color: '#991b1b' }}>Initial Issue:</strong> {activeCase.problem}
           </div>
         </div>
 
-        <div style={{ borderLeft: '1px solid #f1f5f9', paddingLeft: 14 }}>
-          <div style={{ fontSize: '0.82rem', color: '#64748b' }}>
-            <strong style={{ color: '#16a34a' }}>Solução OBW:</strong> {activeCase.solution}
+        <div>
+          <div style={{ fontSize: '0.85rem', color: 'var(--obw-ink-muted)', marginBottom: 6 }}>
+            <strong style={{ color: 'var(--obw-emerald)' }}>OBW Fix:</strong> {activeCase.solution}
           </div>
-          <div style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 700, marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
-            <CheckCircle2 size={14} />
-            <span>Resultado: {activeCase.lsiAfter}</span>
+          <div style={{ fontSize: '0.82rem', color: 'var(--obw-accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <CheckCircle2 size={14} aria-hidden="true" />
+            <span>{activeCase.resultBadge}</span>
           </div>
         </div>
       </div>
