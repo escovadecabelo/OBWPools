@@ -36,7 +36,7 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({ onOpenQuote }) => 
                 OBW Pools
               </span>
               <span className="obw-brand-sub" style={{ display: 'block' }}>
-                Residential &amp; HOA Pool Care
+                Residential Pool Cleaning &amp; Care
               </span>
             </span>
           </a>

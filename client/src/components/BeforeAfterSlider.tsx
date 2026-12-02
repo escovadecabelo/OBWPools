@@ -9,7 +9,6 @@ interface TransformationCase {
   solution: string;
   beforeImg: string;
   afterImg: string;
-  beforeFilter: string;
   resultBadge: string;
 }
 
@@ -20,9 +19,8 @@ const CASES: TransformationCase[] = [
     location: 'Frisco, TX',
     problem: 'Zero free chlorine and heavy algae bloom after a 2-week vacation.',
     solution: 'Oxidizer shock, wall brushing, filter clean, and LSI rebalance in 48 hours.',
-    beforeImg: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=1200&auto=format&fit=crop&q=80',
-    afterImg: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=1200&auto=format&fit=crop&q=80',
-    beforeFilter: 'hue-rotate(68deg) saturate(1.4) brightness(0.65) contrast(0.85) blur(1px)',
+    beforeImg: '/images/cases/green-algae-before.jpg',
+    afterImg: '/images/cases/green-algae-after.jpg',
     resultBadge: 'pH 7.4 · FC 3.5 ppm · Swim-Safe in 48 hrs'
   },
   {
@@ -31,21 +29,19 @@ const CASES: TransformationCase[] = [
     location: 'Southlake, TX',
     problem: 'Salt cell shutting off and hazy water from calcium scaling and high pH.',
     solution: 'Salt cell acid descale, cartridge rinse, and alkalinity buffering.',
-    beforeImg: 'https://images.unsplash.com/photo-1562778612-e1e0cda9915c?w=1200&auto=format&fit=crop&q=80',
-    afterImg: 'https://images.unsplash.com/photo-1562778612-e1e0cda9915c?w=1200&auto=format&fit=crop&q=80',
-    beforeFilter: 'saturate(0.45) brightness(0.88) contrast(0.78) blur(2px)',
+    beforeImg: '/images/cases/cloudy-salt-before.jpg',
+    afterImg: '/images/cases/cloudy-salt-after.jpg',
     resultBadge: 'LSI +0.02 · Salt Cell Output Restored'
   },
   {
     id: 'case-3',
-    title: 'Post-Storm HOA Cleanup',
+    title: 'Post-Storm Backyard Cleanup',
     location: 'Plano, TX',
     problem: 'Heavy oak pollen, dirt runoff, and leaves after severe North Texas storms.',
     solution: 'Deep netting, vacuum to waste, enzymatic clarifier, and filter backwash.',
-    beforeImg: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200&auto=format&fit=crop&q=80',
-    afterImg: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200&auto=format&fit=crop&q=80',
-    beforeFilter: 'sepia(0.45) brightness(0.7) contrast(0.9) blur(1px)',
-    resultBadge: 'HOA Pool Cleared Same Week'
+    beforeImg: '/images/cases/storm-debris-before.jpg',
+    afterImg: '/images/cases/storm-debris-after.jpg',
+    resultBadge: 'Backyard Pool Cleared Same Week'
   }
 ];
 
@@ -181,8 +177,7 @@ export const BeforeAfterSlider: React.FC = () => {
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
-              filter: activeCase.beforeFilter
+              objectFit: 'cover'
             }}
           />
           <div style={{

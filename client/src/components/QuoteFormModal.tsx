@@ -211,8 +211,8 @@ export const QuoteFormModal: React.FC<QuoteFormModalProps> = ({
                   >
                     <option value="Residential Saltwater (SWG)">Residential Saltwater (SWG)</option>
                     <option value="Residential Traditional Chlorine">Residential Traditional Chlorine</option>
-                    <option value="Commercial / HOA Clubhouse">Commercial / HOA Clubhouse</option>
-                    <option value="Green / Algae Infested Pool">Green / Algae Infested Pool</option>
+                    <option value="Backyard Pool + Attached Spa">Backyard Pool + Attached Spa</option>
+                    <option value="Green / Algae Recovery">Green / Algae Recovery</option>
                   </select>
                 </div>
               </div>

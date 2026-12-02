@@ -148,27 +148,27 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
           </button>
         </div>
 
-        {/* Tier 3: Commercial & HOA */}
+        {/* Tier 3: Estate & Spa Care (100% Residential Anchor) */}
         <div className="obw-card" style={{ padding: '28px 24px', backgroundColor: 'var(--obw-bg)' }}>
           <div>
-            <div className="obw-kicker" style={{ color: 'var(--obw-ink-subtle)' }}>HOA &amp; Commercial</div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: 8 }}>Commercial &amp; HOA</h3>
+            <div className="obw-kicker" style={{ color: 'var(--obw-ink-subtle)' }}>Large Pools &amp; Spas</div>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: 8 }}>Estate &amp; Spa Care</h3>
             <p style={{ fontSize: '0.86rem', color: 'var(--obw-ink-muted)', lineHeight: 1.5, marginBottom: 20 }}>
-              High-bather community pools and clubhouses with compliance documentation.
+              Full-coverage care for larger backyard pools, attached spas, and water features.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 22 }}>
-              <span style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--obw-navy)' }}>$450</span>
+              <span style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--obw-navy)' }}>$275</span>
               <span style={{ fontSize: '0.9rem', color: 'var(--obw-ink-subtle)' }}>/ month</span>
             </div>
 
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 26px', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                '2 Visits per Week (Mon & Fri)',
-                'Formal Compliance Logs for HOA Boards',
-                'Commercial-Grade Chemicals Included',
-                'Dual-Filter & Pump Diagnostics',
-                'Priority Emergency Dispatch'
+                'Everything in Salt Chem Plus',
+                'Attached Spa / Hot Tub Balancing',
+                'Bi-Annual Filter Deep Clean Included',
+                'Priority Same-Day Storm Cleanup',
+                'Heater, Automation & Salt Cell Audit'
               ].map((item) => (
                 <li key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.86rem', color: 'var(--obw-ink)' }}>
                   <CheckCircle2 size={16} color="var(--obw-accent)" style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -180,11 +180,11 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({ onOpenQuot
 
           <button
             type="button"
-            onClick={() => onOpenQuoteModal('Commercial & HOA ($450/mo)')}
+            onClick={() => onOpenQuoteModal('Estate & Spa Care ($275/mo)')}
             className="obw-btn-secondary"
             style={{ width: '100%' }}
           >
-            <span>Inquire Commercial</span>
+            <span>Choose Estate Care</span>
             <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>

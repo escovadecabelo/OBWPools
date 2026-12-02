@@ -22,6 +22,7 @@ export const LandingPage: React.FC = () => {
   const [heroName, setHeroName] = useState('');
   const [heroPhone, setHeroPhone] = useState('');
   const [heroCity, setHeroCity] = useState('Frisco');
+  const [heroZip, setHeroZip] = useState('');
   const [heroService, setHeroService] = useState('Weekly Saltwater Care');
   const [heroSubmitted, setHeroSubmitted] = useState(false);
   const [heroHoneypot, setHeroHoneypot] = useState('');
@@ -40,10 +41,10 @@ export const LandingPage: React.FC = () => {
   const buildHeroWhatsAppUrl = () => {
     const attrLine = formatAttributionLine(captureAttribution());
     const rawMsg =
-      `Hello OBW Pools! I'd like to request a free pool inspection.\n\n` +
+      `Hello OBW Pools! I'd like to request a free residential pool inspection.\n\n` +
       `Name: ${heroName}\n` +
       `Phone: ${heroPhone}\n` +
-      `City: ${heroCity}, TX\n` +
+      `City / ZIP: ${heroCity}, TX ${heroZip ? `(${heroZip})` : ''}\n` +
       `Service: ${heroService}` +
       attrLine;
     return sanitizeWhatsAppUrl('17542351214', rawMsg);
@@ -88,14 +89,14 @@ export const LandingPage: React.FC = () => {
               </h1>
 
               <p className="obw-hero-lead">
-                Complete weekly pool cleaning and maintenance for <strong>homes, HOAs, and residential communities</strong> across Dallas–Fort Worth — crystal-clear water, balanced chemistry, and photo proof after every visit.
+                Complete weekly pool cleaning and maintenance for <strong>homeowners across Dallas–Fort Worth</strong> — crystal-clear water, gentle balanced chemistry for your family, and photo proof after every visit.
               </p>
 
               <div className="obw-hero-bullets">
                 {[
-                  'Same dedicated technician on the same day every week',
-                  'Photo receipt + chemical readings after every visit',
-                  'Month-to-month service — zero long-term contracts'
+                  'Weekly residential plans starting at $180/mo — zero contracts',
+                  'Same background-checked technician every week',
+                  'Timestamped photo report & water readings after every visit'
                 ].map((item) => (
                   <div key={item} className="obw-hero-bullet">
                     <CheckCircle2 size={18} color="#34d399" style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -144,7 +145,7 @@ export const LandingPage: React.FC = () => {
                   <form onSubmit={handleHeroSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13, position: 'relative' }}>
                     <HoneypotField value={heroHoneypot} onChange={setHeroHoneypot} />
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 0.75fr', gap: 10 }}>
                       <div>
                         <label htmlFor="hero-city" className="obw-field-label">
                           City in DFW
@@ -168,21 +169,39 @@ export const LandingPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label htmlFor="hero-service" className="obw-field-label">
-                          Service Needed
+                        <label htmlFor="hero-zip" className="obw-field-label">
+                          ZIP Code
                         </label>
-                        <select
-                          id="hero-service"
-                          className="obw-select"
-                          value={heroService}
-                          onChange={(e) => setHeroService(e.target.value)}
-                        >
-                          <option value="Weekly Saltwater Care">Weekly Saltwater</option>
-                          <option value="Weekly Chlorine Care">Weekly Chlorine</option>
-                          <option value="Green-to-Clean Recovery">Green Pool Rescue</option>
-                          <option value="Equipment Repair">Equipment Repair</option>
-                        </select>
+                        <input
+                          id="hero-zip"
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={5}
+                          autoComplete="postal-code"
+                          className="obw-input"
+                          placeholder="75034"
+                          value={heroZip}
+                          onChange={(e) => setHeroZip(e.target.value.replace(/\D/g, ''))}
+                        />
                       </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="hero-service" className="obw-field-label">
+                        Pool Service Needed
+                      </label>
+                      <select
+                        id="hero-service"
+                        className="obw-select"
+                        value={heroService}
+                        onChange={(e) => setHeroService(e.target.value)}
+                      >
+                        <option value="Weekly Saltwater Care">Weekly Saltwater Cleaning ($220/mo)</option>
+                        <option value="Weekly Chlorine Care">Weekly Chlorine Cleaning ($180/mo)</option>
+                        <option value="Estate & Spa Weekly Care">Large Pool + Spa Care ($275/mo)</option>
+                        <option value="Green-to-Clean Recovery">Green Pool Rescue (48–72 hrs)</option>
+                        <option value="Equipment Repair">Residential Equipment Repair</option>
+                      </select>
                     </div>
 
                     <div>
@@ -278,6 +297,37 @@ export const LandingPage: React.FC = () => {
               )}
             </div>
           </div>
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -323,6 +373,37 @@ export const LandingPage: React.FC = () => {
                 <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--obw-navy)' }}>Same Day, Same Tech</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--obw-ink-subtle)' }}>Reliable weekly schedule</div>
               </div>
+            </div>
+          </div>
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -467,6 +548,37 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
           </div>
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -475,9 +587,9 @@ export const LandingPage: React.FC = () => {
         <div className="obw-container">
           <div className="obw-section-header">
             <div className="obw-kicker">What We Do</div>
-            <h2>Complete Residential &amp; HOA Pool Care</h2>
+            <h2>Complete Residential Pool Care</h2>
             <p>
-              Built specifically for North Texas hard water, oak pollen, and 100°F summers.
+              Built specifically for North Texas backyards, hard water, oak pollen, and 100°F summers.
             </p>
           </div>
 
@@ -536,6 +648,37 @@ export const LandingPage: React.FC = () => {
               </div>
             ))}
           </div>
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -553,6 +696,37 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <BeforeAfterSlider />
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -568,6 +742,37 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <PricingCalculator onOpenQuoteModal={handleOpenQuote} />
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -616,6 +821,37 @@ export const LandingPage: React.FC = () => {
               contact@obwpools.com
             </a>.
           </p>
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -649,6 +885,37 @@ export const LandingPage: React.FC = () => {
             >
               Get Free Quote Online
             </button>
+          </div>
+          {/* 6-Point Weekly Backyard Checklist Strip */}
+          <div style={{
+            marginTop: 32,
+            backgroundColor: 'var(--obw-surface)',
+            border: '1px solid var(--obw-border)',
+            borderRadius: 12,
+            padding: '24px'
+          }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--obw-navy)', marginBottom: 14 }}>
+              Included on Every Weekly Backyard Visit:
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 12
+            }}>
+              {[
+                'Skim surface & empty skimmer/pump baskets',
+                'Brush walls, steps & waterline tile',
+                'Vacuum pool floor & spa',
+                '6-point LSI test & chemical balancing',
+                'Check filter PSI & salt cell operation',
+                'Lock gate & send photo report to your phone'
+              ].map((step) => (
+                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: 'var(--obw-ink)', fontWeight: 500 }}>
+                  <CheckCircle2 size={16} color="var(--obw-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
