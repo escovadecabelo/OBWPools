@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import type { TechnicianInventory } from '../types/pool';
-import { fetchTruckInventories, saveTruckInventories, restockTruck } from '../lib/inventory';
+import type { TechnicianInventory } from '../../types/pool';
+import { fetchTruckInventories, saveTruckInventories, restockTruck } from '../../lib/inventory';
 import { 
   Package, Truck, RefreshCw, Plus, Minus, AlertCircle, 
   CheckCircle2, DollarSign, User

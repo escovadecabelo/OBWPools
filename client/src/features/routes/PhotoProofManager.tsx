@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import type { RouteStop, ServicePhoto } from '../types/pool';
+import type { RouteStop, ServicePhoto } from '../../types/pool';
 import { Camera as CameraIcon, Upload, Trash2, Send, Sparkles } from 'lucide-react';
-import { dispatchStopReportToCustomer, updateStopPhotosAndStatus } from '../lib/api';
+import { dispatchStopReportToCustomer, updateStopPhotosAndStatus } from '../../services';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import confetti from 'canvas-confetti';

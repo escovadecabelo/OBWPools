@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { Pool } from '../types/pool';
+import type { Pool } from '../../types/pool';
 import { Gauge, Zap, Waves, AlertTriangle, CheckCircle, RefreshCw } from 'lucide-react';
 
 interface EquipmentManagerProps {

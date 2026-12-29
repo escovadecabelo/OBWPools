@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import type { Pool, WaterTest, LSISolution } from '../types/pool';
-import { calculateLSIClient } from '../lib/chemistry';
+import type { Pool, WaterTest, LSISolution } from '../../types/pool';
+import { calculateLSIClient } from '../../lib/chemistry';
 import { FlaskConical, Save, Sparkles, Info, ArrowRight, RefreshCw } from 'lucide-react';
-import { createPoolTest } from '../lib/api';
+import { createPoolTest } from '../../services';
 
 interface WaterLabProps {
   pool: Pool;

@@ -3,16 +3,16 @@ import {
   Phone, CheckCircle2, Star, ShieldCheck, Droplets,
   Wrench, Camera, MapPin, Lock, MessageSquare, ArrowRight, Clock, XCircle
 } from 'lucide-react';
-import '../styles/landing.css';
+import './landing.css';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
 import { PricingCalculator } from './PricingCalculator';
 import { QuoteFormModal } from './QuoteFormModal';
-import { canSubmitLead } from '../lib/leadGuard';
+import { canSubmitLead } from '../../lib/leadGuard';
 import { HoneypotField, TurnstileWidget } from './TurnstileWidget';
 import { LandingHeader } from './LandingHeader';
 import { LandingEnrichment } from './LandingEnrichment';
-import { safeOpenUrl, sanitizeWhatsAppUrl } from '../lib/security';
-import { captureAttribution, formatAttributionLine } from '../lib/attribution';
+import { safeOpenUrl, sanitizeWhatsAppUrl } from '../../lib/security';
+import { captureAttribution, formatAttributionLine } from '../../lib/attribution';
 
 export const LandingPage: React.FC = () => {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);

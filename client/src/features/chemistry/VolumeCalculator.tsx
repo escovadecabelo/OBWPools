@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import type { Pool } from '../types/pool';
-import { calculatePoolVolumeClient } from '../lib/chemistry';
+import type { Pool } from '../../types/pool';
+import { calculatePoolVolumeClient } from '../../lib/chemistry';
 import { Box, Layers, Check } from 'lucide-react';
 
 interface VolumeCalculatorProps {

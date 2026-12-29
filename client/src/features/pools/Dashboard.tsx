@@ -1,9 +1,9 @@
 import React from 'react';
-import type { Pool, WaterTest, ServiceVisit } from '../types/pool';
+import type { Pool, WaterTest, ServiceVisit } from '../../types/pool';
 import { 
   Gauge, MapPin, Phone, User, Calendar, Droplets, ShieldCheck, FileText, Send
 } from 'lucide-react';
-import { calculateLSIClient } from '../lib/chemistry';
+import { calculateLSIClient } from '../../lib/chemistry';
 
 interface DashboardProps {
   pool: Pool;

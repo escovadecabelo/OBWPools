@@ -4,7 +4,7 @@ import {
   Waves, Calculator, Box, Gauge, Truck, Wrench, Receipt, Users, 
   Globe, ChevronRight, Plus
 } from 'lucide-react';
-import type { Pool } from '../types/pool';
+import type { Pool } from '../../types/pool';
 
 interface BottomNavProps {
   activeTab: string;

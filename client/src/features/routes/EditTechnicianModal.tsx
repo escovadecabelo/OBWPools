@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import type { Technician } from '../types/pool';
+import type { Technician } from '../../types/pool';
 import { X, User, Phone, Mail, Briefcase, Trash2, Check } from 'lucide-react';
 
 interface EditTechnicianModalProps {

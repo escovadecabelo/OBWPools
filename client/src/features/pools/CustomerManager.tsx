@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import type { Pool } from '../types/pool';
+import type { Pool } from '../../types/pool';
 import { 
   Search, Plus, Edit3, MapPin, Phone, Key, X, User, ExternalLink, 
   FlaskConical, ArrowRight, FileText
 } from 'lucide-react';
-import { safeOpenUrl, sanitizeWhatsAppUrl, sanitizeMapsUrl } from '../lib/security';
+import { safeOpenUrl, sanitizeWhatsAppUrl, sanitizeMapsUrl } from '../../lib/security';
 
 interface CustomerManagerProps {
   pools: Pool[];

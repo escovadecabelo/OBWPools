@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import type { Route, RouteStop } from '../types/pool';
+import type { Route, RouteStop } from '../../types/pool';
 import { 
   Navigation, ExternalLink, Sparkles, Compass
 } from 'lucide-react';
-import { safeOpenUrl } from '../lib/security';
+import { safeOpenUrl } from '../../lib/security';
 
 interface RouteMapViewProps {
   route: Route;

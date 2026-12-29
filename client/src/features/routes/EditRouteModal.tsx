@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import type { Route, Technician, Pool } from '../types/pool';
+import type { Route, Technician, Pool } from '../../types/pool';
 import { X, User, MapPin, Plus, Trash2, Zap, Clock } from 'lucide-react';
 
 interface EditRouteModalProps {

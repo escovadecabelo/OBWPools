@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import type { Route, RouteStop, ServicePhoto, Technician, Pool } from '../types/pool';
+import type { Route, RouteStop, ServicePhoto, Technician, Pool } from '../../types/pool';
 import { 
   fetchRoutes, optimizeRouteApi, updateStopPhotosAndStatus, 
   fetchTechnicians, updateRouteApi, createRouteApi, addStopToRouteApi, 
   removeStopFromRouteApi, reassignStopApi, fetchPools,
   saveTechnicianApi, updateTechnicianApi, deleteTechnicianApi
-} from '../lib/api';
+} from '../../services';
 import { PhotoProofManager } from './PhotoProofManager';
 import { EditRouteModal } from './EditRouteModal';
 import { EditTechnicianModal } from './EditTechnicianModal';
@@ -13,7 +13,7 @@ import {
   Navigation, MapPin, Sparkles, 
   Camera, RefreshCw, User, Users, Edit3, Plus, Clock, UserCheck, Trash2
 } from 'lucide-react';
-import { safeOpenUrl } from '../lib/security';
+import { safeOpenUrl } from '../../lib/security';
 import confetti from 'canvas-confetti';
 
 interface RouteManagerProps {

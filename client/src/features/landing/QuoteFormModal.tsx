@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, Phone, Mail, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { canSubmitLead } from '../lib/leadGuard';
+import { canSubmitLead } from '../../lib/leadGuard';
 import { HoneypotField, TurnstileWidget } from './TurnstileWidget';
-import { safeOpenUrl, sanitizeWhatsAppUrl } from '../lib/security';
-import { captureAttribution, formatAttributionLine } from '../lib/attribution';
+import { safeOpenUrl, sanitizeWhatsAppUrl } from '../../lib/security';
+import { captureAttribution, formatAttributionLine } from '../../lib/attribution';
 
 interface QuoteFormModalProps {
   isOpen: boolean;

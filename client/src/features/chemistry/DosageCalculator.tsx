@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import type { Pool, DosageResult } from '../types/pool';
-import { calculateDosagesClient } from '../lib/chemistry';
+import type { Pool, DosageResult } from '../../types/pool';
+import { calculateDosagesClient } from '../../lib/chemistry';
 import { Calculator, CheckCircle, ShieldAlert, Copy, Check } from 'lucide-react';
 
 interface DosageCalculatorProps {

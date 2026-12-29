@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import type { Pool, ChecklistItem, ChemicalDoseItem, ServiceVisit } from '../types/pool';
+import type { Pool, ChecklistItem, ChemicalDoseItem, ServiceVisit } from '../../types/pool';
 import { ClipboardCheck, CheckSquare, Square, FileText, Send, Printer, Check } from 'lucide-react';
-import { recordServiceVisit } from '../lib/api';
-import { safeOpenUrl, sanitizeWhatsAppUrl } from '../lib/security';
+import { recordServiceVisit } from '../../services';
+import { safeOpenUrl, sanitizeWhatsAppUrl } from '../../lib/security';
 import confetti from 'canvas-confetti';
 
 interface ServiceChecklistProps {

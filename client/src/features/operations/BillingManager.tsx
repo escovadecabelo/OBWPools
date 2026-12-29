@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import type { CustomerInvoice } from '../types/pool';
+import type { CustomerInvoice } from '../../types/pool';
 import { 
   Receipt, DollarSign, CheckCircle2, Clock, 
   Share2
 } from 'lucide-react';
-import { safeOpenUrl, sanitizeWhatsAppUrl } from '../lib/security';
+import { safeOpenUrl, sanitizeWhatsAppUrl } from '../../lib/security';
 
 const STORAGE_KEY = 'wandpool_invoices';
 

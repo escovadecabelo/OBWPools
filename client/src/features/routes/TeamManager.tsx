@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import type { Technician, Route } from '../types/pool';
+import type { Technician, Route } from '../../types/pool';
 import { 
   fetchTechnicians, fetchRoutes, saveTechnicianApi, 
   updateTechnicianApi, deleteTechnicianApi 
-} from '../lib/api';
+} from '../../services';
 import { EditTechnicianModal } from './EditTechnicianModal';
 import { 
   Users, UserPlus, Phone, Mail, Navigation, 

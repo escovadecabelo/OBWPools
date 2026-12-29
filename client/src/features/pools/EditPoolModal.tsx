@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import type { Pool } from '../types/pool';
+import type { Pool } from '../../types/pool';
 import { X, Save, Edit3, MapPin, Key, Droplet, Gauge, Calendar, ShieldCheck, User } from 'lucide-react';
 
 interface EditPoolModalProps {

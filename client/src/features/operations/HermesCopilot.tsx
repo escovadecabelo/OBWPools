@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import type { Pool } from '../types/pool';
+import type { Pool } from '../../types/pool';
 import { Bot, Send, RefreshCw, User } from 'lucide-react';
-import { sendHermesChatMessage } from '../lib/api';
+import { sendHermesChatMessage } from '../../services';
 
 interface HermesCopilotProps {
   pool: Pool;

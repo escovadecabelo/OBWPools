@@ -3,7 +3,7 @@ import {
   Home, Navigation, Users, Waves, FlaskConical, Calculator, 
   Box, Gauge, ClipboardCheck, ChevronDown, Plus, Truck, Wrench, Receipt, Globe 
 } from 'lucide-react';
-import type { Pool } from '../types/pool';
+import type { Pool } from '../../types/pool';
 
 interface NavbarProps {
   activeTab: string;

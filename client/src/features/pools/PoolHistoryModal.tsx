@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import type { Pool, ServiceVisit, WaterTest } from '../types/pool';
-import { fetchPoolVisits, fetchPoolTests } from '../lib/api';
+import type { Pool, ServiceVisit, WaterTest } from '../../types/pool';
+import { fetchPoolVisits, fetchPoolTests } from '../../services';
 import { 
   X, User, Droplets, CheckCircle2, 
   FileText, Camera, Send, 
   ChevronDown, ChevronUp, RefreshCw
 } from 'lucide-react';
-import { safeOpenUrl, sanitizeWhatsAppUrl } from '../lib/security';
+import { safeOpenUrl, sanitizeWhatsAppUrl } from '../../lib/security';
 
 interface PoolHistoryModalProps {
   pool: Pool | null;

@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Pool, Route } from '../types/pool';
+import type { Pool, Route } from '../../types/pool';
 import { 
   Navigation, Users, FlaskConical, ClipboardCheck, 
   MapPin, ShieldCheck, ArrowRight, Droplets, Zap,

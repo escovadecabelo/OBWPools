@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { getTurnstileSiteKey } from '../lib/leadGuard';
+import { getTurnstileSiteKey } from '../../lib/leadGuard';
 
 interface TurnstileWidgetProps {
   onToken: (token: string | null) => void;

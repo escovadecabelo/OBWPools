@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import type { WorkOrder, Pool, Technician } from '../types/pool';
-import { fetchPools, fetchTechnicians } from '../lib/api';
+import type { WorkOrder, Pool, Technician } from '../../types/pool';
+import { fetchPools, fetchTechnicians } from '../../services';
 import { 
   Wrench, Plus, CheckCircle2, DollarSign, 
   Share2, X
 } from 'lucide-react';
-import { safeOpenUrl, sanitizeWhatsAppUrl } from '../lib/security';
+import { safeOpenUrl, sanitizeWhatsAppUrl } from '../../lib/security';
 
 const STORAGE_KEY = 'wandpool_work_orders';
 
