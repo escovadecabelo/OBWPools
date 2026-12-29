@@ -800,20 +800,32 @@ export const LandingPage: React.FC = () => {
             </a>
           </div>
 
-          <a
-            href="/portal"
-            style={{
-              color: '#64748b',
-              fontSize: '0.75rem',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5
-            }}
-          >
-            <Lock size={11} aria-hidden="true" />
-            <span>Staff Portal</span>
-          </a>
+          <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+            <a
+              href="/privacy"
+              style={{
+                color: '#94a3b8',
+                fontSize: '0.75rem',
+                textDecoration: 'none'
+              }}
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/portal"
+              style={{
+                color: '#64748b',
+                fontSize: '0.75rem',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5
+              }}
+            >
+              <Lock size={11} aria-hidden="true" />
+              <span>Staff Portal</span>
+            </a>
+          </div>
         </div>
 
         <div className="obw-container" style={{

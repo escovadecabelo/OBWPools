@@ -1,4 +1,4 @@
-package com.wandpool.app;
+package com.obwpools.app;
 
 import com.getcapacitor.BridgeActivity;
 
