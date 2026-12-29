@@ -9,8 +9,10 @@ import {
   updatePoolApi,
   fetchRoutes,
   getInitialPoolsSync,
-  getInitialRoutesSync
+  getInitialRoutesSync,
+  getStoredAuthToken
 } from '../../services';
+import { LoginScreen } from '../../features/auth/LoginScreen';
 import { Navbar } from '../../components/layout/Navbar';
 import { BottomNav } from '../../components/layout/BottomNav';
 import { WelcomeScreen } from '../../components/layout/WelcomeScreen';
@@ -34,6 +36,8 @@ import { deductChemicalsFromTruck } from '../../lib/inventory';
 export const PortalApp: React.FC = () => {
   const isNativeOrStandalone =
     Capacitor.isNativePlatform() || import.meta.env.VITE_APP_TARGET === 'portal';
+
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => Boolean(getStoredAuthToken()));
 
   const [pools, setPools] = useState<Pool[]>(() => getInitialPoolsSync());
   const [routes, setRoutes] = useState<Route[]>(() => getInitialRoutesSync());
@@ -146,6 +150,10 @@ export const PortalApp: React.FC = () => {
     const updated = { ...selectedPool, current_filter_psi: newPsi };
     handleUpdatePool(updated);
   };
+
+  if (!isAuthenticated) {
+    return <LoginScreen onLoginSuccess={() => setIsAuthenticated(true)} />;
+  }
 
   if (loading || !selectedPool) {
     return (

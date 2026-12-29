@@ -88,6 +88,9 @@ def verify_jwt_token(token: str) -> Dict[str, Any]:
             raise ValueError("Formato de token inválido")
             
         header_b64, payload_b64, signature_b64 = parts
+        header = json.loads(_b64_decode(header_b64).decode('utf-8'))
+        if header.get("alg") != "HS256":
+            raise ValueError("Algoritmo JWT inválido")
         signing_input = f"{header_b64}.{payload_b64}".encode('utf-8')
         expected_sig = hmac.new(SECRET_KEY.encode('utf-8'), signing_input, hashlib.sha256).digest()
         actual_sig = _b64_decode(signature_b64)
@@ -97,7 +100,7 @@ def verify_jwt_token(token: str) -> Dict[str, Any]:
             
         payload = json.loads(_b64_decode(payload_b64).decode('utf-8'))
         
-        if "exp" in payload and payload["exp"] < int(time.time()):
+        if "exp" not in payload or payload["exp"] < int(time.time()):
             raise ValueError("Token expirado")
             
         return payload
@@ -151,8 +154,10 @@ async def get_current_user(
             headers={"WWW-Authenticate": "Bearer"}
         )
 
-    # Token especial para ambiente local de desenvolvimento rápido
-    if token == "dev-offline-bypass-token":
+    # Token especial somente para ambiente local de desenvolvimento (nunca em produção)
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() == "production"
+    allow_dev_bypass = os.getenv("ALLOW_DEV_BYPASS", "true").lower() == "true"
+    if not is_prod and allow_dev_bypass and token == "dev-offline-bypass-token":
         return {
             "user_id": "tech-1",
             "username": "tyler@obwpools.com",

@@ -1,4 +1,12 @@
-export { getApiBaseUrl, API_BASE, isRemoteStaticHost, fastFetch, loginUser } from './client';
+export {
+  getApiBaseUrl,
+  API_BASE,
+  isRemoteStaticHost,
+  getStoredAuthToken,
+  logoutUser,
+  fastFetch,
+  loginUser
+} from './client';
 export {
   fetchTechnicians,
   saveTechnicianApi,

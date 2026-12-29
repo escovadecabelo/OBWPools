@@ -20,8 +20,10 @@ def verify_turnstile_token(token: str, remote_ip: str = "") -> Dict[str, Any]:
     if not token or not token.strip():
         return {"success": False, "message": "Token de verificação ausente."}
 
-    # Bypass seguro para desenvolvimento / tokens de teste da Cloudflare
-    if token.startswith("test_") or token == "dummy-token" or DUMMY_TEST_KEY in token:
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() == "production"
+
+    # Bypass somente em desenvolvimento/testes locais (nunca em produção)
+    if not is_prod and (token.startswith("test_") or token == "dummy-token" or DUMMY_TEST_KEY in token):
         return {"success": True, "message": "Token de teste aceito com sucesso."}
 
     try:
@@ -44,7 +46,12 @@ def verify_turnstile_token(token: str, remote_ip: str = "") -> Dict[str, Any]:
                 "error_codes": res_json.get("error-codes", [])
             }
     except Exception as e:
-        # Fallback resiliente em caso de falha de rede/timeout
+        # Fail-closed em produção; fallback apenas em dev local
+        if is_prod:
+            return {
+                "success": False,
+                "message": "Falha ao validar verificação anti-bot. Tente novamente."
+            }
         return {
             "success": True,
             "message": f"Verificação em modo fallback: {str(e)}"

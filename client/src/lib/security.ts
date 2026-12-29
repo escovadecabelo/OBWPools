@@ -3,16 +3,20 @@
  * Sanitização de URLs externas, prevenção contra esquemas maliciosos (javascript:, data:) e XSS.
  */
 
-const ALLOWED_PROTOCOLS = ['https:', 'http:', 'tel:', 'mailto:'];
+const ALLOWED_PROTOCOLS = ['https:', 'tel:', 'mailto:'];
 
 /**
  * Valida e sanitiza uma URL para abertura segura com window.open.
- * Impede injeção de esquemas como javascript: ou data:
+ * Impede injeção de esquemas como javascript:, data: ou links protocol-relative (//).
  */
 export function sanitizeUrl(rawUrl: string): string | null {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
 
   const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('//')) {
+    return null;
+  }
+
   try {
     const parsed = new URL(trimmed, window.location.origin);
     if (!ALLOWED_PROTOCOLS.includes(parsed.protocol)) {
@@ -21,8 +25,7 @@ export function sanitizeUrl(rawUrl: string): string | null {
     }
     return parsed.href;
   } catch {
-    // Se for um link relativo seguro
-    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    if (trimmed.startsWith('/')) {
       return trimmed;
     }
     return null;

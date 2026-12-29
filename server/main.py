@@ -451,13 +451,14 @@ def api_calculate_volume(req: VolumeCalcRequest):
     )
 
 @app.get("/api/agent/tools")
-def get_agent_tools():
+def get_agent_tools(current_user: Dict[str, Any] = Depends(get_current_user)):
     return HERMES_POOL_TOOL_DEFINITIONS
 
 @app.post("/api/agent/chat")
-def agent_chat(message: ChatMessage):
+def agent_chat(message: ChatMessage, current_user: Dict[str, Any] = Depends(get_current_user)):
     text = message.content.lower()
-    pool_info = get_pool_by_id(message.pool_id) if message.pool_id else None
+    tenant_id = current_user["tenant_id"]
+    pool_info = get_pool_by_id(message.pool_id, tenant_id=tenant_id) if message.pool_id else None
     pool_vol = pool_info["volume_liters"] if pool_info else 45000
 
     if any(k in text for k in ["rota", "trajeto", "caminho", "waze", "paradas"]):
@@ -505,11 +506,11 @@ def agent_chat(message: ChatMessage):
     cursor.execute("""
     INSERT INTO chat_history (pool_id, role, content, tenant_id, timestamp)
     VALUES (?, ?, ?, ?, ?)
-    """, (message.pool_id, "user", message.content, DEFAULT_TENANT_ID, datetime.now().isoformat()))
+    """, (message.pool_id, "user", message.content, tenant_id, datetime.now().isoformat()))
     cursor.execute("""
     INSERT INTO chat_history (pool_id, role, content, tenant_id, timestamp)
     VALUES (?, ?, ?, ?, ?)
-    """, (message.pool_id, "assistant", reply, DEFAULT_TENANT_ID, datetime.now().isoformat()))
+    """, (message.pool_id, "assistant", reply, tenant_id, datetime.now().isoformat()))
     conn.commit()
     conn.close()
 

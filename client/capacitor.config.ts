@@ -5,8 +5,7 @@ const config: CapacitorConfig = {
   appName: 'OBW Pools',
   webDir: 'dist',
   server: {
-    androidScheme: 'https',
-    cleartext: true
+    androidScheme: 'https'
   },
   plugins: {
     Camera: {
